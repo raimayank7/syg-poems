@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-dohe-82edbd176f', SHELL = ["/dohe/assets/site.css?v=36eb89c45d", "/dohe/assets/site.js?v=9977d20129", "/dohe/icons/logo-light.webp", "/dohe/icons/logo-dark.webp"];
+const CACHE = 'syg-m-dohe-23cd7003ad', SHELL = ["/dohe/assets/site.css?v=a92f723151", "/dohe/assets/site.js?v=9977d20129", "/dohe/icons/logo-light.webp", "/dohe/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-dohe-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
